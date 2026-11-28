@@ -4,15 +4,26 @@ Aplikasi single page untuk menampilkan profil pribadi mahasiswa: foto, nama, NIM
 
 ## Screenshot
 
-<p align="center">
-  <img src="main.png" alt="Tampilan aplikasi Profil Mahasiswa" width="380">
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="main.png" alt="Kartu profil dengan foto, nama, NIM, dan status" width="210"></td>
+    <td align="center"><img src="main-2.png" alt="Data diri, kontak, dan awal bagian hobi" width="210"></td>
+    <td align="center"><img src="main-3.png" alt="Hobi dan skill dengan penyaring kategori" width="210"></td>
+    <td align="center"><img src="main-4.png" alt="Kisi skill sampai bagian bawah halaman" width="210"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Kartu profil</sub></td>
+    <td align="center"><sub>Data diri dan kontak</sub></td>
+    <td align="center"><sub>Hobi dan penyaring skill</sub></td>
+    <td align="center"><sub>Kisi skill</sub></td>
+  </tr>
+</table>
 
 ## Fitur
 
 - Kartu profil dengan banner, foto bulat yang menumpuk di atas banner (`Stack`), nama, NIM, jurusan, dan status.
 - **Data diri dan kontak** sebagai daftar kartu. Ketuk NIM, email, telepon, atau GitHub untuk menyalinnya ke papan klip.
-- **Hobi** sebagai daftar kartu horizontal. Bisa ditambah lewat dialog (dengan validasi kosong dan duplikat) dan dihapus, lengkap dengan "Urungkan".
+- **Hobi** sebagai daftar kartu horizontal. Bisa ditambah lewat dialog (dengan validasi kosong dan duplikat) dan dihapus, lengkap dengan "Urungkan". Daftarnya dikelola `HobiCubit` (flutter_bloc).
 - **Skill** dalam kisi yang bisa disaring per kategori (Backend, Frontend, Mobile, Database).
 - **Mode terang dan gelap** dengan tombol di pojok kartu profil (default mengikuti pengaturan perangkat).
 - Latar bergaris kontur lereng (digambar dengan `CustomPainter`, `lib/widgets/latar_kontur.dart`) yang menyesuaikan mode terang dan gelap.
@@ -23,6 +34,8 @@ Aplikasi single page untuk menampilkan profil pribadi mahasiswa: foto, nama, NIM
 ```
 lib/
 ├── main.dart               entry point, ThemeData global, ganti tema (setState)
+├── cubit/
+│   └── hobi_cubit.dart     HobiCubit: state daftar hobi (tambah, hapus, urungkan)
 ├── models/
 │   ├── profile.dart        class Profile + enum StatusMahasiswa (fungsi: inisial, ringkasan, skillMenurut, tambahHobi, hapusHobi)
 │   ├── skill.dart          class Skill + enum KategoriSkill
@@ -44,14 +57,13 @@ Widget yang dipakai: `Stack`, `Text`, `Image`, `Icon`, `Row`, `Column`, `Contain
 ## Teknologi
 
 - [Flutter](https://flutter.dev/) 3.47 (stable), Dart 3.13, Material 3
-- Package eksternal: [`google_fonts`](https://pub.dev/packages/google_fonts) dengan font **Be Vietnam Pro**. Berkas font sudah disertakan di `assets/google_fonts/`, jadi tampil sama tanpa internet.
+- Package eksternal: [`flutter_bloc`](https://pub.dev/packages/flutter_bloc) (Cubit untuk daftar hobi) dan [`google_fonts`](https://pub.dev/packages/google_fonts) dengan font **Be Vietnam Pro**. Berkas font sudah disertakan di `assets/google_fonts/`, jadi tampil sama tanpa internet.
 - Palet: teal (primary), amber (secondary), latar biru-kehijauan pucat (terang) atau biru-hitam (gelap).
 
 ## Mengganti isi profil
 
 - Data (nama, NIM, kontak, hobi, skill): `lib/models/data_profil.dart`.
 - Foto: simpan sebagai `assets/foto.jpg`. Bila berkas belum ada, aplikasi menampilkan avatar inisial.
-- Nomor telepon di `data_profil.dart` masih nomor contoh (`0812-0000-0000`); ganti dengan nomor sebenarnya.
 
 ## Menjalankan
 
